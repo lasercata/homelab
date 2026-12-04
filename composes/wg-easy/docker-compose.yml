@@ -4,6 +4,9 @@ services:
     restart: unless-stopped
     container_name: wg-easy
 
+    # This runs the script to fix the nat rules
+    command: ["sh", "-c", "/fix_nat.sh && exec \"$@\""]
+
     ports:
       - "51820:51820/udp"  # VPN
       # - "51821:51821/tcp"
@@ -25,6 +28,8 @@ services:
     volumes:
       - /srv/docker/volumes/wireguard/etc_wireguard:/etc/wireguard
       - /lib/modules:/lib/modules:ro
+
+      - ./fix_nat.sh:/fix_nat.sh
 
     cap_add:
       - NET_ADMIN
