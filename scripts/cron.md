@@ -30,3 +30,20 @@ $ sudo crontab -l
   30 3  *  *  *  cd /srv/docker/ && ./backup.sh 2>&1 | discorder "backup_cron" "# Backup $(date +'\%Y-\%m-\%d')"
   3  6  *  *  *  cd /srv/docker/volumes/; nl=$'\n'; discorder "disk_usage" "## Volumes size ${nl} \`\`\`$(du -hs * | sort -h)\`\`\`"
 ```
+
+
+## Serv2
+```cron
+$ crontab -l
+# mm hh   DD MM W  Program
+  00 06 *  *  *  cd /srv/projects/simple_wind_forecast/ && docker run --rm --env-file .env forecast wind
+  05 16 *  *  *  cd /srv/projects/simple_wind_forecast/ && docker run --rm --env-file .env forecast wind
+  01 06 *  *  *  cd /srv/projects/simple_wind_forecast/ && docker run --rm --env-file .env forecast tide
+
+  15 03 *  *  *  discorder "disk_usage" "## Disk usage $(printf '\n ') \`\`\`$(df -h | grep -e File -e /dev/sd)\`\`\`"
+
+$ sudo crontab -l
+# mm hh DD MM W  Program
+  30 03 *  *  *  cd /srv/docker/ && ./backup.sh 2>&1 | discorder "backup_cron" "# Backup $(date +'\%Y-\%m-\%d')"
+  16 03 *  *  *  cd /srv/docker/volumes/; discorder "size_cron" "## Volumes size $(printf '\n ') \`\`\`$(du -hs * | sort -h)\`\`\`"
+```
