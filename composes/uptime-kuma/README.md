@@ -9,8 +9,8 @@ In the domain manager, add a line:
 
 | Sub-domain | TTL  | Type | Value         |
 | ---------- | ---- | ---- | ------------- |
-| uptime2    | 3600 | A    | [Server1 IP]  |
-| uptime1    | 3600 | A    | [Server2 IP]  |
+| uptime1    | 3600 | A    | [Server1 IP]  |
+| uptime2    | 3600 | A    | [Server2 IP]  |
 
 
 In the nginx proxy manager, add a *proxy host*:
@@ -31,5 +31,6 @@ Repeat the process for server 2.
 
 ## DNS
 I choose the following convention:
-- `uptime.serv.[domain.tld]` points to `vps`, that monitors `serv`.
-- `uptime.vps.[domain.tld]` points to `serv`, that monitors `vps`.
+- `uptime.vps.[domain.tld]` points to `vps`, that monitors `serv` and `serv2`.
+- `uptime.serv.[domain.tld]` points to `serv`, that monitors `vps` and `serv2`.
+- `uptime.serv2.[domain.tld]` points to `serv2`, that monitors `vps` and `serv`.
