@@ -18,7 +18,7 @@
 # Avoid the -v (verbose) parameter as it flood the error messages.
 
 # ====== Init ======
-date_prefix=$(date +'%Y-%m-%d_%H:%M')
+date_prefix=$(date +'%Y-%m-%d_%Hh%M')
 
 BACKUP_FOLDER="backups/self"
 
@@ -150,4 +150,3 @@ if [ -f "scripts/.backup_secrets.sh" ]; then
         -F "file=@$BACKUP_FOLDER/"$date_prefix"_backup_all.tar" \
         $BACKUP_URL
 fi
-
