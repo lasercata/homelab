@@ -29,7 +29,7 @@ In the nginx proxy manager, add a *proxy host*:
 ```
 Domain name: backup.domain.tld
 Scheme: http
-Forward Hostname / IP: enclosed
+Forward Hostname / IP: backup-upload-server
 Forward Port: 8080
 SSL Certificate (SSL tab): request a new certificate
 ```
@@ -38,5 +38,3 @@ Then launch the docker:
 ```
 docker compose up -d
 ```
-
-
