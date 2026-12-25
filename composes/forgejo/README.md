@@ -37,6 +37,21 @@ The configuration file is located at `/srv/docker/volumes/forgejo/gitea/conf/app
 
 **It contains sensible data**, including the SMTP configuration.
 
+### Archive deletion (if disk fills up)
+Add in the configuration file (`/srv/docker/volumes/forgejo/gitea/conf/app.ini`):
+```ini
+[cron.archive_cleanup]
+ENABLED = true
+RUN_AT_START = true
+SCHEDULE = @every 1h
+OLDER_THAN = 1h
+
+[cron.delete_repo_archives]
+ENABLED = true
+RUN_AT_START = true
+SCHEDULE = 0 3 * * *
+```
+
 ## Umami stats
 To add umami stats for the forgejo instance, it is possible to use the proxy serving it.
 
