@@ -117,10 +117,10 @@ backup_env() {
 # ------ /home/admin ------
 backup_home() {
     echo
-    echo "====== /home/admin ======"
+    echo "====== /home/ ======"
     echo
 
-    tar -czf "$BACKUP_FOLDER"/tmp/"$date_prefix"_home.tar.gz /home/admin
+    tar -czf --exclude "./lasercata" "$BACKUP_FOLDER"/tmp/"$date_prefix"_home.tar.gz /home/
 }
 
 # ====== Main ======
