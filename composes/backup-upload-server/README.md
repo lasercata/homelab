@@ -34,6 +34,12 @@ Forward Port: 8080
 SSL Certificate (SSL tab): request a new certificate
 ```
 
+/!\ Important /!\
+Raise the file size nginx allows to receive: in the proxy host custom settings (top right wheel), add:
+```nginx
+client_max_body_size 5g;
+```
+
 Then launch the docker:
 ```
 docker compose up -d
