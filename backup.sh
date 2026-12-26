@@ -120,7 +120,7 @@ backup_home() {
     echo "====== /home/ ======"
     echo
 
-    tar -czf --exclude "./lasercata" "$BACKUP_FOLDER"/tmp/"$date_prefix"_home.tar.gz /home/
+    tar --exclude "/home/lasercata" -czf "$BACKUP_FOLDER"/tmp/"$date_prefix"_home.tar.gz /home/
 }
 
 # ====== Main ======
