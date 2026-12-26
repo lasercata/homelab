@@ -40,10 +40,12 @@ $ crontab -l
   05 16 *  *  *  cd /srv/projects/simple_wind_forecast/ && docker run --rm --env-file .env forecast wind
   01 06 *  *  *  cd /srv/projects/simple_wind_forecast/ && docker run --rm --env-file .env forecast tide
 
-  15 03 *  *  *  discorder "disk_usage" "## Disk usage $(printf '\n ') \`\`\`$(df -h | grep -e File -e /dev/sd)\`\`\`"
+  00 06 *  *  *  cd /srv/docker/backups/self; discorder "backup_cron" "## Backups size $(printf '\n ') \`\`\`$(du -hs *)\`\`\`"
+  01 06 *  *  *  cd /srv/docker/backups/remote; discorder "backup_cron" "## Backups uploaded size $(printf '\n ') \`\`\`$(du -hs *)\`\`\`"
+  02 06 *  *  *  discorder "disk_usage" "## Disk usage $(printf '\n ') \`\`\`$(df -h | grep -e File -e /dev/sd)\`\`\`"
 
 $ sudo crontab -l
 # mm hh DD MM W  Program
   30 03 *  *  *  cd /srv/docker/ && ./backup.sh 2>&1 | discorder "backup_cron" "# Backup $(date +'\%Y-\%m-\%d')"
-  16 03 *  *  *  cd /srv/docker/volumes/; discorder "size_cron" "## Volumes size $(printf '\n ') \`\`\`$(du -hs * | sort -h)\`\`\`"
+  03 06 *  *  *  cd /srv/docker/volumes/; discorder "size_cron" "## Volumes size $(printf '\n ') \`\`\`$(du -hs * | sort -h)\`\`\`"
 ```
